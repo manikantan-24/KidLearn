@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Akshara — A magical offline-first educational adventure for children ages 3–7. Math, letters, stories, colours, animals and more!">
+  <meta name="keywords" content="kids learning, educational games, children, reading, math, alphabet, stories, offline, PWA">
+  <meta name="author" content="Akshara Platform">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- PWA Meta -->
+  <meta name="theme-color" content="#FF6B35" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1A1625" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Akshara">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="Akshara">
+  <meta name="msapplication-TileColor" content="#FF6B35">
+  <meta name="msapplication-TileImage" content="/icons/icon-192.png">
+  <meta name="msapplication-config" content="none">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Akshara — Learning Adventure for Kids">
+  <meta property="og:description" content="An offline-first educational platform with math, literacy, stories and rewards for children ages 3–7.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Akshara — a colourful educational adventure for young children">
+  <meta property="og:url" content="https://akshara.app/">
+  <meta property="og:site_name" content="Akshara">
+  <meta property="og:locale" content="en_GB">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Akshara — Learning Adventure for Kids">
+  <meta name="twitter:description" content="Offline-first educational platform — math, literacy, stories and rewards for children ages 3–7.">
+  <meta name="twitter:image" content="/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Akshara app screenshot">
+
+  <title>Akshara 🚂 — Learning Adventure!</title>
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Favicon — SVG preferred by modern browsers; PNG fallbacks for older ones -->
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/icons/icon-128.png" type="image/png" sizes="128x128">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-128.png">
+
+  <!-- Preconnect for fonts — declared before the stylesheet so the connection
+       is open by the time the browser parses the @import inside the CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Load Nunito directly as a <link> (faster than @import inside CSS) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/styles/design-system.css">
+  <link rel="stylesheet" href="/styles/themes.css">
+  <link rel="stylesheet" href="/styles/animations.css">
+  <link rel="stylesheet" href="/styles/components.css">
+
+  <style>
+    /* Critical inline styles for immediate paint */
+    body {
+      margin: 0;
+      font-family: 'Nunito', 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+    }
+
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--gradient-hero, linear-gradient(135deg, #FF6B35 0%, #FFD166 100%));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+
+    #splash-screen.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .splash-logo {
+      font-size: 5rem;
+      animation: float 2s ease-in-out infinite;
+      margin-bottom: 1rem;
+    }
+
+    .splash-title {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 900;
+      color: white;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      margin-bottom: 0.5rem;
+    }
+
+    .splash-subtitle {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      color: rgba(255,255,255,0.9);
+      font-weight: 700;
+      margin-bottom: 2rem;
+    }
+
+    .splash-dots {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .splash-dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+      animation: bounce 0.6s ease infinite;
+    }
+
+    .splash-dots span:nth-child(2) { animation-delay: 0.1s; }
+    .splash-dots span:nth-child(3) { animation-delay: 0.2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- No-JS fallback -->
+  <noscript>
+    <style>
+      #splash-screen { display: none !important; }
+      .noscript-msg {
+        font-family: Arial, sans-serif; text-align: center;
+        padding: 4rem 2rem; background: #FFF8F0; min-height: 100vh;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+      }
+    </style>
+    <div class="noscript-msg">
+      <div style="font-size:5rem;">🚂</div>
+      <h1 style="font-size:2rem;color:#FF6B35;margin:1rem 0;">Akshara needs JavaScript</h1>
+      <p style="font-size:1.1rem;color:#555;max-width:400px;">
+        Please enable JavaScript in your browser to enjoy Akshara's interactive learning adventures!
+      </p>
+    </div>
+  </noscript>
+
+  <!-- Splash Screen -->
+  <div id="splash-screen" role="status" aria-label="Loading Akshara">
+    <div class="splash-logo" aria-hidden="true">🚂</div>
+    <div class="splash-title">Akshara</div>
+    <div class="splash-subtitle">Learning Adventure!</div>
+    <div class="splash-dots" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app" role="main">
+
+    <!-- Top Navigation Bar -->
+    <nav class="nav-bar" role="navigation" aria-label="Main navigation">
+      <button class="nav-logo press-effect" onclick="window.akshara?.router?.navigate('home')" aria-label="Akshara home">
+        <span class="nav-logo-emoji" aria-hidden="true">🚂</span>
+        <span>Akshara</span>
+      </button>
+
+      <!-- Desktop navigation links (scrollable) -->
+      <div class="nav-desktop-links" role="list">
+        <button class="nav-tab" data-screen="math"      onclick="window.akshara?.router?.navigate('math')"      aria-label="Math">🔢<span>Math</span></button>
+        <button class="nav-tab" data-screen="letters"   onclick="window.akshara?.router?.navigate('letters')"   aria-label="Letters">🔤<span>Letters</span></button>
+        <button class="nav-tab" data-screen="stories"   onclick="window.akshara?.router?.navigate('stories')"   aria-label="Stories">📚<span>Stories</span></button>
+        <button class="nav-tab" data-screen="extras"    onclick="window.akshara?.router?.navigate('extras')"    aria-label="Explore">🌈<span>Explore</span></button>
+        <button class="nav-tab" data-screen="tracing"   onclick="window.akshara?.router?.navigate('tracing')"   aria-label="Tracing">✏️<span>Tracing</span></button>
+        <button class="nav-tab" data-screen="clock"     onclick="window.akshara?.router?.navigate('clock')"     aria-label="Clock">🕐<span>Clock</span></button>
+        <button class="nav-tab" data-screen="coding"    onclick="window.akshara?.router?.navigate('coding')"    aria-label="Coding">🤖<span>Coding</span></button>
+        <button class="nav-tab" data-screen="geography" onclick="window.akshara?.router?.navigate('geography')" aria-label="Geography">🌍<span>World</span></button>
+        <button class="nav-tab" data-screen="seasons"   onclick="window.akshara?.router?.navigate('seasons')"   aria-label="Seasons">🍂<span>Seasons</span></button>
+        <button class="nav-tab" data-screen="twoplayer" onclick="window.akshara?.router?.navigate('twoplayer')" aria-label="Two Player">👫<span>2 Players</span></button>
+        <button class="nav-tab" data-screen="drawing"   onclick="window.akshara?.router?.navigate('drawing')"   aria-label="Drawing">🎨<span>Drawing</span></button>
+        <button class="nav-tab" data-screen="planets"   onclick="window.akshara?.router?.navigate('planets')"   aria-label="Planets">🪐<span>Planets</span></button>
+        <button class="nav-tab" data-screen="science"   onclick="window.akshara?.router?.navigate('science')"   aria-label="Science">🔬<span>Science</span></button>
+        <button class="nav-tab" data-screen="kannada"   onclick="window.akshara?.router?.navigate('kannada')"   aria-label="Kannada">ಕ<span>Kannada</span></button>
+        <button class="nav-tab" data-screen="tamil"     onclick="window.akshara?.router?.navigate('tamil')"     aria-label="Tamil">த<span>Tamil</span></button>
+        <button class="nav-tab" data-screen="hindi"     onclick="window.akshara?.router?.navigate('hindi')"     aria-label="Hindi">ह<span>Hindi</span></button>
+        <button class="nav-tab" data-screen="rewards"   onclick="window.akshara?.router?.navigate('rewards')"   aria-label="Rewards">🏆<span>Rewards</span></button>
+      </div>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <!-- Star Count -->
+        <div class="nav-star-count" role="status" aria-label="Stars earned">
+          ⭐ <span data-star-count>0</span>
+        </div>
+
+        <!-- Audio Toggle — big colourful pill kids can spot -->
+        <button class="audio-toggle-pill" id="audio-toggle-btn"
+          onclick="window.akshara?.toggleAudio()"
+          aria-label="Toggle sound" aria-pressed="true">
+          <span class="audio-toggle-emoji">🔊</span>
+          <span class="audio-toggle-label-text">Sound</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <div class="theme-toggle-track" role="group" aria-label="Choose theme">
+          <button class="theme-option active" data-theme="light" title="Light mode" aria-label="Light mode" aria-pressed="true">☀️</button>
+          <button class="theme-option" data-theme="dark" title="Dark mode" aria-label="Dark mode" aria-pressed="false">🌙</button>
+          <button class="theme-option" data-theme="auto" title="Auto mode" aria-label="Auto mode" aria-pressed="false">⚡</button>
+        </div>
+
+        <!-- Parent Zone Button -->
+        <button class="btn btn-ghost btn-icon" onclick="window.akshara?.router?.navigate('parent')" title="Parent Dashboard" aria-label="Parent dashboard">
+          👨‍👩‍👧
+        </button>
+      </div>
+    </nav>
+
+    <!-- Screens Container -->
+    <div id="screens-container" style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+
+      <!-- Home Screen -->
+      <main class="screen active" id="screen-home" role="main" aria-label="Home screen"></main>
+
+      <!-- Math Screen -->
+      <section class="screen" id="screen-math" role="region" aria-label="Math games"></section>
+
+      <!-- Letters Screen -->
+      <section class="screen" id="screen-letters" role="region" aria-label="Letters and literacy"></section>
+
+      <!-- Stories Screen -->
+      <section class="screen" id="screen-stories" role="region" aria-label="Story World"></section>
+
+      <!-- Extras Screen -->
+      <section class="screen" id="screen-extras" role="region" aria-label="Explore games"></section>
+
+      <!-- Rewards Screen -->
+      <section class="screen" id="screen-rewards" role="region" aria-label="Rewards and achievements"></section>
+
+      <!-- Parent Dashboard -->
+      <section class="screen" id="screen-parent" role="region" aria-label="Parent dashboard"></section>
+
+      <!-- Tracing Screen -->
+      <section class="screen" id="screen-tracing" role="region" aria-label="Letter and number tracing"></section>
+
+      <!-- Clock Screen -->
+      <section class="screen" id="screen-clock" role="region" aria-label="Tell the time"></section>
+
+      <!-- Coding Screen -->
+      <section class="screen" id="screen-coding" role="region" aria-label="Coding puzzles"></section>
+
+      <!-- Geography Screen -->
+      <section class="screen" id="screen-geography" role="region" aria-label="World explorer"></section>
+
+      <!-- Seasons Screen -->
+      <section class="screen" id="screen-seasons" role="region" aria-label="Seasons and weather"></section>
+
+      <!-- Two Player Screen -->
+      <section class="screen" id="screen-twoplayer" role="region" aria-label="Two player quiz"></section>
+
+      <!-- Drawing Screen -->
+      <section class="screen" id="screen-drawing" role="region" aria-label="Colour and paint"></section>
+
+      <!-- Planets Screen -->
+      <section class="screen" id="screen-planets" role="region" aria-label="Solar system explorer"></section>
+
+      <!-- Science Screen -->
+      <section class="screen" id="screen-science" role="region" aria-label="Science explorer"></section>
+
+      <!-- Language Screens -->
+      <section class="screen" id="screen-kannada" role="region" aria-label="Kannada language learning"></section>
+      <section class="screen" id="screen-tamil"   role="region" aria-label="Tamil language learning"></section>
+      <section class="screen" id="screen-hindi"   role="region" aria-label="Hindi language learning"></section>
+
+    </div>
+
+    <!-- Bottom Navigation (Mobile) — horizontally scrollable so all sections are reachable -->
+    <nav class="bottom-nav" role="navigation" aria-label="Bottom navigation">
+      <button class="bottom-nav-item" data-screen="home"      onclick="window.akshara?.router?.navigate('home')"      aria-label="Home">      <span class="bottom-nav-icon">🏠</span><span>Home</span></button>
+      <button class="bottom-nav-item" data-screen="math"      onclick="window.akshara?.router?.navigate('math')"      aria-label="Math">      <span class="bottom-nav-icon">🔢</span><span>Math</span></button>
+      <button class="bottom-nav-item" data-screen="letters"   onclick="window.akshara?.router?.navigate('letters')"   aria-label="Letters">   <span class="bottom-nav-icon">🔤</span><span>Letters</span></button>
+      <button class="bottom-nav-item" data-screen="stories"   onclick="window.akshara?.router?.navigate('stories')"   aria-label="Stories">   <span class="bottom-nav-icon">📚</span><span>Stories</span></button>
+      <button class="bottom-nav-item" data-screen="extras"    onclick="window.akshara?.router?.navigate('extras')"    aria-label="Explore">   <span class="bottom-nav-icon">🌈</span><span>Explore</span></button>
+      <button class="bottom-nav-item" data-screen="tracing"   onclick="window.akshara?.router?.navigate('tracing')"   aria-label="Tracing">   <span class="bottom-nav-icon">✏️</span><span>Tracing</span></button>
+      <button class="bottom-nav-item" data-screen="clock"     onclick="window.akshara?.router?.navigate('clock')"     aria-label="Clock">     <span class="bottom-nav-icon">🕐</span><span>Clock</span></button>
+      <button class="bottom-nav-item" data-screen="coding"    onclick="window.akshara?.router?.navigate('coding')"    aria-label="Coding">    <span class="bottom-nav-icon">🤖</span><span>Coding</span></button>
+      <button class="bottom-nav-item" data-screen="geography" onclick="window.akshara?.router?.navigate('geography')" aria-label="Geography"> <span class="bottom-nav-icon">🌍</span><span>World</span></button>
+      <button class="bottom-nav-item" data-screen="seasons"   onclick="window.akshara?.router?.navigate('seasons')"   aria-label="Seasons">   <span class="bottom-nav-icon">🍂</span><span>Seasons</span></button>
+      <button class="bottom-nav-item" data-screen="twoplayer" onclick="window.akshara?.router?.navigate('twoplayer')" aria-label="Two Player"><span class="bottom-nav-icon">👫</span><span>2 Players</span></button>
+      <button class="bottom-nav-item" data-screen="drawing"   onclick="window.akshara?.router?.navigate('drawing')"   aria-label="Drawing">   <span class="bottom-nav-icon">🎨</span><span>Drawing</span></button>
+      <button class="bottom-nav-item" data-screen="planets"   onclick="window.akshara?.router?.navigate('planets')"   aria-label="Planets">   <span class="bottom-nav-icon">🪐</span><span>Planets</span></button>
+      <button class="bottom-nav-item" data-screen="science"   onclick="window.akshara?.router?.navigate('science')"   aria-label="Science">   <span class="bottom-nav-icon">🔬</span><span>Science</span></button>
+      <button class="bottom-nav-item" data-screen="kannada"   onclick="window.akshara?.router?.navigate('kannada')"   aria-label="Kannada">  <span class="bottom-nav-icon" style="font-size:1.1rem;font-weight:900;">ಕ</span><span>Kannada</span></button>
+      <button class="bottom-nav-item" data-screen="tamil"     onclick="window.akshara?.router?.navigate('tamil')"     aria-label="Tamil">    <span class="bottom-nav-icon" style="font-size:1.1rem;font-weight:900;">த</span><span>Tamil</span></button>
+      <button class="bottom-nav-item" data-screen="hindi"     onclick="window.akshara?.router?.navigate('hindi')"     aria-label="Hindi">    <span class="bottom-nav-icon" style="font-size:1.1rem;font-weight:900;">ह</span><span>Hindi</span></button>
+      <button class="bottom-nav-item" data-screen="rewards"   onclick="window.akshara?.router?.navigate('rewards')"   aria-label="Rewards">   <span class="bottom-nav-icon">🏆</span><span>Rewards</span></button>
+    </nav>
+
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" role="alert" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Confetti Container -->
+  <div id="confetti-container" aria-hidden="true"></div>
+
+  <!-- Main App Script -->
+  <script type="module" src="/js/app.js"></script>
+
+  <!-- Splash Screen Dismiss -->
+  <script>
+    // Dismiss splash after fonts/scripts load
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        const splash = document.getElementById('splash-screen');
+        if (splash) {
+          splash.classList.add('fade-out');
+          setTimeout(function() { splash.remove(); }, 500);
+        }
+      }, 1200);
+    });
+
+    // Fallback: dismiss splash after 3s no matter what
+    setTimeout(function() {
+      const splash = document.getElementById('splash-screen');
+      if (splash) { splash.classList.add('fade-out'); setTimeout(() => splash?.remove(), 500); }
+    }, 3000);
+
+    // PWA install prompt — show after user completes first game (more contextual than a timer)
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      // Expose so app.js can trigger at the right moment
+      window.__pwaInstallPrompt = deferredPrompt;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      window.__pwaInstallPrompt = null;
+      const toast = document.createElement('div');
+      toast.className = 'toast success';
+      toast.textContent = '🎉 Akshara installed! You can use it offline now.';
+      document.getElementById('toast-container')?.appendChild(toast);
+      setTimeout(() => toast.remove(), 5000);
+    });
+
+    // Service worker update notification — tell the user when a new version is ready
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', (e) => {
+        if (e.data?.type === 'SW_UPDATED') {
+          const banner = document.createElement('div');
+          banner.className = 'toast info';
+          banner.style.cssText = 'cursor:pointer; bottom: 80px;';
+          banner.innerHTML = '🔄 New version available! <strong>Tap to update.</strong>';
+          banner.onclick = () => { banner.remove(); window.location.reload(); };
+          document.getElementById('toast-container')?.appendChild(banner);
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,261 @@
+/**
+ * Akshara Theme System
+ * Light / Dark / Auto modes with smooth transitions
+ * Bedtime mode for eye safety
+ */
+
+/* ============================================================
+   LIGHT THEME (default)
+   ============================================================ */
+:root,
+[data-theme="light"] {
+  --theme-bg: #FFF8F0;
+  --theme-bg-secondary: #FFF3E8;
+  --theme-bg-tertiary: #FFE8D6;
+  --theme-surface: #FFFFFF;
+  --theme-surface-raised: #FFFFFF;
+  --theme-surface-overlay: rgba(255, 255, 255, 0.95);
+  --theme-border: #FFE0C8;
+  --theme-border-focus: #FF6B35;
+  --theme-text-primary: #2D2D2D;
+  --theme-text-secondary: #555555;
+  --theme-text-muted: #888888;
+  --theme-text-inverse: #FFFFFF;
+  --theme-nav-bg: #FFFFFF;
+  --theme-nav-border: #FFE0C8;
+  --theme-nav-shadow: 0 2px 16px rgba(255, 107, 53, 0.1);
+  --theme-card-bg: #FFFFFF;
+  --theme-card-border: #FFE8D6;
+  --theme-card-hover-bg: #FFF8F0;
+  --theme-input-bg: #FFFFFF;
+  --theme-input-border: #FFD5B8;
+  --theme-input-focus: #FF6B35;
+  --theme-overlay: rgba(255, 248, 240, 0.8);
+  --theme-modal-bg: #FFFFFF;
+  --theme-toast-bg: #2D2D2D;
+  --theme-toast-text: #FFFFFF;
+  --theme-badge-bg: #FFF3E8;
+  --theme-badge-text: #FF6B35;
+  --theme-progress-track: #FFE8D6;
+  --theme-progress-fill: #FF6B35;
+  --theme-star-empty: #FFE0C8;
+  --theme-star-filled: #FFD166;
+  --theme-highlight: rgba(255, 209, 102, 0.3);
+  --theme-selection: rgba(255, 209, 102, 0.5);
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(135deg, #FF6B35 0%, #FF8C5A 50%, #FFD166 100%);
+  --gradient-secondary: linear-gradient(135deg, #4ECDC4 0%, #7EDDD6 100%);
+  --gradient-math: linear-gradient(135deg, #4D96FF 0%, #7AB8FF 100%);
+  --gradient-letters: linear-gradient(135deg, #C77DFF 0%, #D9A7FF 100%);
+  --gradient-stories: linear-gradient(135deg, #FF6B9D 0%, #FF9EC0 100%);
+  --gradient-extras: linear-gradient(135deg, #6BCB77 0%, #9DE5A4 100%);
+  --gradient-parent: linear-gradient(135deg, #555555 0%, #777777 100%);
+  --gradient-rewards: linear-gradient(135deg, #FFD166 0%, #FFE599 100%);
+  --gradient-card-hover: linear-gradient(135deg, rgba(255,107,53,0.05) 0%, rgba(255,209,102,0.05) 100%);
+
+  /* Sky background for daytime mode */
+  --theme-sky-top: #87CEEB;
+  --theme-sky-bottom: #FFF8F0;
+  --theme-ground: #A8D5A2;
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   DARK THEME (Bedtime / Night mode)
+   ============================================================ */
+[data-theme="dark"] {
+  --theme-bg: #1A1625;
+  --theme-bg-secondary: #211D30;
+  --theme-bg-tertiary: #2A2540;
+  --theme-surface: #2A2540;
+  --theme-surface-raised: #332D50;
+  --theme-surface-overlay: rgba(42, 37, 64, 0.97);
+  --theme-border: #3D3660;
+  --theme-border-focus: #C77DFF;
+  --theme-text-primary: #F0E6FF;
+  --theme-text-secondary: #C4B5E0;
+  --theme-text-muted: #7A6FA0;
+  --theme-text-inverse: #1A1625;
+  --theme-nav-bg: #211D30;
+  --theme-nav-border: #3D3660;
+  --theme-nav-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+  --theme-card-bg: #2A2540;
+  --theme-card-border: #3D3660;
+  --theme-card-hover-bg: #332D50;
+  --theme-input-bg: #332D50;
+  --theme-input-border: #4A4070;
+  --theme-input-focus: #C77DFF;
+  --theme-overlay: rgba(26, 22, 37, 0.85);
+  --theme-modal-bg: #2A2540;
+  --theme-toast-bg: #F0E6FF;
+  --theme-toast-text: #1A1625;
+  --theme-badge-bg: #332D50;
+  --theme-badge-text: #C77DFF;
+  --theme-progress-track: #3D3660;
+  --theme-progress-fill: #C77DFF;
+  --theme-star-empty: #3D3660;
+  --theme-star-filled: #FFD166;
+  --theme-highlight: rgba(199, 125, 255, 0.25);
+  --theme-selection: rgba(199, 125, 255, 0.4);
+
+  /* Night gradients */
+  --gradient-hero: linear-gradient(135deg, #2A2540 0%, #332D50 50%, #3D3660 100%);
+  --gradient-secondary: linear-gradient(135deg, #2E5A7A 0%, #3B7A9E 100%);
+  --gradient-math: linear-gradient(135deg, #1E3A6E 0%, #2A5090 100%);
+  --gradient-letters: linear-gradient(135deg, #4A2870 0%, #6B3D96 100%);
+  --gradient-stories: linear-gradient(135deg, #6B2840 0%, #8C3D58 100%);
+  --gradient-extras: linear-gradient(135deg, #1E4A28 0%, #2E6B3A 100%);
+  --gradient-parent: linear-gradient(135deg, #1A1625 0%, #2A2540 100%);
+  --gradient-rewards: linear-gradient(135deg, #4A3800 0%, #6B5000 100%);
+
+  /* Night sky */
+  --theme-sky-top: #0F0E1A;
+  --theme-sky-bottom: #1A1625;
+  --theme-ground: #1A2A1A;
+
+  color-scheme: dark;
+}
+
+/* Auto theme — follows system preference */
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] {
+    --theme-bg: #1A1625;
+    --theme-bg-secondary: #211D30;
+    --theme-bg-tertiary: #2A2540;
+    --theme-surface: #2A2540;
+    --theme-surface-raised: #332D50;
+    --theme-surface-overlay: rgba(42, 37, 64, 0.97);
+    --theme-border: #3D3660;
+    --theme-border-focus: #C77DFF;
+    --theme-text-primary: #F0E6FF;
+    --theme-text-secondary: #C4B5E0;
+    --theme-text-muted: #7A6FA0;
+    --theme-text-inverse: #1A1625;
+    --theme-nav-bg: #211D30;
+    --theme-nav-border: #3D3660;
+    --theme-nav-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+    --theme-card-bg: #2A2540;
+    --theme-card-border: #3D3660;
+    --theme-card-hover-bg: #332D50;
+    --theme-input-bg: #332D50;
+    --theme-input-border: #4A4070;
+    --theme-input-focus: #C77DFF;
+    --theme-overlay: rgba(26, 22, 37, 0.85);
+    --theme-modal-bg: #2A2540;
+    --theme-toast-bg: #F0E6FF;
+    --theme-toast-text: #1A1625;
+    --theme-badge-bg: #332D50;
+    --theme-badge-text: #C77DFF;
+    --theme-progress-track: #3D3660;
+    --theme-progress-fill: #C77DFF;
+    --theme-star-empty: #3D3660;
+    --theme-star-filled: #FFD166;
+    --theme-highlight: rgba(199, 125, 255, 0.25);
+    --gradient-hero: linear-gradient(135deg, #2A2540 0%, #332D50 50%, #3D3660 100%);
+    --gradient-math: linear-gradient(135deg, #1E3A6E 0%, #2A5090 100%);
+    --gradient-letters: linear-gradient(135deg, #4A2870 0%, #6B3D96 100%);
+    --gradient-stories: linear-gradient(135deg, #6B2840 0%, #8C3D58 100%);
+    --gradient-extras: linear-gradient(135deg, #1E4A28 0%, #2E6B3A 100%);
+    --gradient-parent: linear-gradient(135deg, #1A1625 0%, #2A2540 100%);
+    --gradient-rewards: linear-gradient(135deg, #4A3800 0%, #6B5000 100%);
+    color-scheme: dark;
+  }
+}
+
+/* ============================================================
+   GLOBAL THEME APPLICATION
+   ============================================================ */
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-text-primary);
+  transition: background-color var(--transition-slow), color var(--transition-slow);
+}
+
+/* Smooth theme transition on all elements */
+*, *::before, *::after {
+  transition: background-color var(--transition-slow),
+              border-color var(--transition-slow),
+              color var(--transition-slow),
+              box-shadow var(--transition-slow);
+}
+
+/* Override transition for performance-sensitive elements */
+button, .btn, .game-option, .card-touch {
+  transition: transform var(--transition-bounce),
+              background-color var(--transition-base),
+              box-shadow var(--transition-base),
+              opacity var(--transition-base) !important;
+}
+
+/* ============================================================
+   THEME TOGGLE BUTTON
+   ============================================================ */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--theme-surface);
+  border: 2px solid var(--theme-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  min-height: var(--touch-target);
+  transition: all var(--transition-base);
+}
+
+.theme-toggle:hover {
+  border-color: var(--theme-border-focus);
+  transform: scale(1.05);
+}
+
+.theme-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.theme-toggle-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: var(--theme-bg-secondary);
+  border-radius: var(--radius-full);
+  padding: var(--space-1);
+}
+
+.theme-option {
+  width: var(--touch-target);
+  height: var(--touch-target);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-size: 1.2rem;
+  transition: all var(--transition-bounce);
+}
+
+.theme-option.active {
+  background: var(--theme-surface);
+  box-shadow: var(--shadow-sm);
+  transform: scale(1.1);
+}
+
+/* ============================================================
+   COLORBLIND SAFE MODE
+   ============================================================ */
+body.colorblind-safe {
+  --color-primary: #0072B2;
+  --color-secondary: #009E73;
+  --color-accent-yellow: #F0E442;
+  --color-accent-purple: #CC79A7;
+  --color-accent-green: #009E73;
+  --color-accent-pink: #CC79A7;
+  --color-accent-blue: #0072B2;
+  --color-success: #009E73;
+  --color-error: #D55E00;
+}

@@ -1,0 +1,134 @@
+{
+  "id": "/",
+  "name": "Akshara - Learning Adventure",
+  "short_name": "Akshara",
+  "description": "A magical offline-first educational adventure for children ages 3–7. Math, letters, stories, colours, animals and more!",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#FFF8F0",
+  "theme_color": "#FF6B35",
+  "orientation": "any",
+  "dir": "ltr",
+  "lang": "en-GB",
+  "categories": ["education", "kids", "games", "entertainment"],
+  "prefer_related_applications": false,
+  "handle_links": "preferred",
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "icons": [
+    {
+      "src": "icons/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshots/home-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Akshara home screen on mobile"
+    },
+    {
+      "src": "assets/screenshots/math-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Math games module"
+    },
+    {
+      "src": "assets/screenshots/stories-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Story World with interactive reading"
+    },
+    {
+      "src": "assets/screenshots/home-desktop.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Akshara home screen on desktop"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Math Games",
+      "short_name": "Math",
+      "description": "Jump into counting, addition and subtraction",
+      "url": "/?source=shortcut#math",
+      "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "Story World",
+      "short_name": "Stories",
+      "description": "Read and listen to magical interactive stories",
+      "url": "/?source=shortcut#stories",
+      "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "Letters & Words",
+      "short_name": "Letters",
+      "description": "Explore the alphabet and learn to read",
+      "url": "/?source=shortcut#letters",
+      "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "Explore",
+      "short_name": "Explore",
+      "description": "Colours, shapes, animals and memory games",
+      "url": "/?source=shortcut#extras",
+      "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96", "type": "image/png" }]
+    }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}
